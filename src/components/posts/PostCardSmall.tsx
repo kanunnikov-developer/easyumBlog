@@ -17,9 +17,7 @@ type PostCardSmallProps = {
 }
 
 export default function PostCardSmall({ post, tagSlug }: PostCardSmallProps) {
-  const postUrl = tagSlug && tagSlug !== 'all' 
-    ? `/${tagSlug}/${post.slug}` 
-    : `/${post.slug}`
+  const postUrl = `/${tagSlug}/${post.slug}`
 
   return (
     <div className="group block h-full">

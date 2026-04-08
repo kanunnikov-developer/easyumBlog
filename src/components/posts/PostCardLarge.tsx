@@ -20,7 +20,7 @@ type PostCardLargeProps = {
 export default function PostCardLarge({ post, tagSlug }: PostCardLargeProps) {
   const postUrl = tagSlug && tagSlug !== 'all' 
     ? `/${tagSlug}/${post.slug}` 
-    : `/${post.slug}`
+    : `/${tagSlug}/${post.slug}`
 
   return (
     <div className="group block mb-12">
@@ -62,7 +62,7 @@ export default function PostCardLarge({ post, tagSlug }: PostCardLargeProps) {
             </div>
           </div>
 
-          <h2 className="text-2xl md:text-4xl font-bold leading-tight tracking-tight text-accent group-hover:text-accent/80 transition-colors">
+          <h2 className="text-2xl md:text-4xl font-bold leading-tight tracking-tight text-accent transition-colors">
             {post.title}
           </h2>
 

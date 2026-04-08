@@ -30,3 +30,25 @@ export async function getPosts(tagSlug?: string) {
     },
   })
 }
+
+// Получаем один пост по slug (опционально с проверкой тега)
+export async function getPostBySlug(slug: string, tagSlug?: string) {
+  'use cache'
+
+  const post = await prisma.post.findUnique({
+    where: { slug },
+    include: {
+      tags: true,
+    },
+  })
+
+  if (!post) return null
+
+  // Если передан tagSlug — проверяем, есть ли у поста этот тег
+  if (tagSlug && tagSlug !== 'all') {
+    const hasTag = post.tags.some((tag) => tag.slug === tagSlug)
+    if (!hasTag) return null
+  }
+
+  return post
+}
